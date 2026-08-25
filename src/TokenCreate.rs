@@ -38,6 +38,7 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
         i += 1;
         continue;
         }
-        
+
     }
+    tokens
 }

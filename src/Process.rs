@@ -1,7 +1,8 @@
 use crate::TokenCreate::Token;
-pub fn process(tokens: Vec<Token>, mut stack: Vec<Option<u8>>, heap: Vec<Option<u8>>) {
+pub fn process(tokens: Vec<Token>) {
     let mut i = 0;
     let mut IP = 0;
+    let mut stack: Vec<Option<u8>> = Vec::new();
     while i < tokens.len() {
         match tokens[i] {
             Token::nop => {
@@ -17,7 +18,7 @@ pub fn process(tokens: Vec<Token>, mut stack: Vec<Option<u8>>, heap: Vec<Option<
                         let d: Vec<u8> = dat0.iter().map(|b| match b { '0' => 0, _ => 1}).collect();
                         for x in d {
                             stack.push(Some(x));
-                        } i += 2;
+                        } println!("Stack: {:?}", stack); i += 2;
                         continue;    
                     }
                     _ => (),
@@ -25,6 +26,7 @@ pub fn process(tokens: Vec<Token>, mut stack: Vec<Option<u8>>, heap: Vec<Option<
             }
             Token::pop => {
                 stack.pop();
+                println!("{:?}", stack);
                 i += 1;
                 IP += 1;
                 continue;

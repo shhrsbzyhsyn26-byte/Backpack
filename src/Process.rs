@@ -2,7 +2,7 @@ use crate::TokenCreate::Token;
 pub fn process(tokens: Vec<Token>, mut stack: Vec<Option<u8>>, heap: Vec<Option<u8>>) {
     let mut i = 0;
     let mut IP = 0;
-    while i + (tokens.len() - 1) < tokens.len() {
+    while i < tokens.len() {
         match tokens[i] {
             Token::nop => {
                 IP += 1;
@@ -23,6 +23,12 @@ pub fn process(tokens: Vec<Token>, mut stack: Vec<Option<u8>>, heap: Vec<Option<
                     _ => (),
                 }
             }
+            Token::pop => {
+                stack.pop();
+                i += 1;
+                IP += 1;
+                continue;
+            },
             _ => (),
         }
     }

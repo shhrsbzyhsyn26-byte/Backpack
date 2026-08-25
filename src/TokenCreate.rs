@@ -40,6 +40,11 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
         i += 1;
         continue;
         }
+        if vector[i] == 0 && vector[i+1] == 0 && vector[i+2] == 0 && vector[i+3] == 1 && vector[i+4] == 0 {
+            tokens.push(Token::pop);
+            i += 5;
+            continue;
+        }
 
     }
     tokens

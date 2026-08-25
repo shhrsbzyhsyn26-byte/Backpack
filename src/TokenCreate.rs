@@ -12,7 +12,7 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
     while i + (vector.len() - 1) < vector.len() {
         if vector[i] == 0 && vector[i + 1] == 0 && vector[i + 2] == 0 && vector[i+3] == 0 && vector[i+4] == 0 {
             tokens.push(Token::nop);
-            i += 1;
+            i += 5;
             continue;
         }
         if vector[i] == 0 && vector[i+1] == 0 && vector[i+2] == 0 && vector[i+3] == 0 && vector[i+4] == 1 {

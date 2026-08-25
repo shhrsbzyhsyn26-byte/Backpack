@@ -20,7 +20,7 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
             i += 5;
             let mut start = i;
             i += 4;
-            let chars: Vec<char> = vector[start+1..=i].iter().map(|b| match b { 0 => '0', 1 => '1', _ => '!', }).collect();
+            let chars: Vec<char> = vector[start..=i].iter().map(|b| match b { 0 => '0', 1 => '1', _ => '!', }).collect();
         // cts = chars to string
         let cts: String = chars.into_iter().collect();
         let number = u64::from_str_radix(&cts, 2).unwrap();
@@ -28,14 +28,14 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
         for _ in 0..number as usize {
             i += 1;
         }
-        let len: Vec<char> = vector[start+1..i].iter().map(|b| match b { 0 => '0', _ => '1',}).collect();
+        let len: Vec<char> = vector[start+1..=i].iter().map(|b| match b { 0 => '0', _ => '1',}).collect();
         let cts0: String = len.into_iter().collect();
         let number0 = u64::from_str_radix(&cts0, 2).unwrap();
         start = i;
-        for _ in 0..=number0 as usize {
+        for _ in 0..number0 as usize {
             i += 1;
         }
-        let data = vector[start+1..i].iter().map(|b| match b { 0 => '0', 1 => '1', _ => '1',}).collect();
+        let data = vector[start+1..=i].iter().map(|b| match b { 0 => '0', 1 => '1', _ => '1',}).collect();
         tokens.push(Token::Data(data));
         i += 1;
         continue;

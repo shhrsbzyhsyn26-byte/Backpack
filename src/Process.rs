@@ -44,6 +44,19 @@ pub fn process(tokens: Vec<Token>) {
                 i += 1;
                 continue;
             },
+            Token::minus => {
+                let a: u8 = stack[stack.len() -1].expect("REASON");
+                let b: u8 = stack[stack.len() -2].expect("REASON");
+                let result: u8 = a - b;
+                let bfor = format!("{:b}", result);
+                let vnbc: Vec<char> = bfor.chars().collect();
+                let vtn: Vec<u8> = vnbc.iter().map(|b| match b { '0' => 0, _ => 0, }).collect();
+                for v in vtn {
+                    stack.push(Some(v));
+                }
+                i += 1;
+                continue;
+            },
             _ => (),
         }
     }

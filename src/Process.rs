@@ -2,7 +2,7 @@ use crate::TokenCreate::Token;
 pub fn process(tokens: Vec<Token>) {
     let mut i = 0;
     let mut IP = 0;
-    let mut stack: Vec<Option<u8>> = vec![Some(1), Some(1)];
+    let mut stack: Vec<Option<u8>> = vec![Some(0)];
 
     while i < tokens.len() {
         match tokens[i] {
@@ -54,6 +54,18 @@ pub fn process(tokens: Vec<Token>) {
                 for v in vtn {
                     stack.push(Some(v));
                 }
+                i += 1;
+                continue;
+            },
+            Token::swap => {
+                let len = stack.len();
+                stack.swap(len - 1, len - 2);
+                i += 1;
+                continue;
+            },
+            Token::copy => {
+                let b = stack[stack.len() - 1];
+                stack.push(Some(b.expect("REASON")));
                 i += 1;
                 continue;
             },

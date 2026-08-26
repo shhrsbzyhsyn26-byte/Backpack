@@ -6,6 +6,8 @@ pub enum Token {
     pop,
     plus,
     minus,
+    swap,
+    copy,
 }
 //vectok = vector to token
 pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
@@ -54,6 +56,16 @@ pub fn vectok(vector: Vec<u8>) -> Vec<Token> {
         }
         if vector[i] == 0 && vector[i+1] == 0 && vector[i+2] == 1 && vector[i+3] == 0 && vector[i+4] == 0 {
             tokens.push(Token::minus);
+            i += 5;
+            continue;
+        }
+        if vector[i] == 0 && vector[i+1] == 0 && vector[i+2] == 1 && vector[i+3] == 0 && vector[i+4] == 1 {
+            tokens.push(Token::swap);
+            i += 5;
+            continue;
+        }
+        if vector[i] == 0 && vector[i+1] == 0 && vector[i+2] == 1 && vector [i+3] == 1 && vector[i+4] == 1 {
+            tokens.push(Token::copy);
             i += 5;
             continue;
         }

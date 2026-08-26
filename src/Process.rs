@@ -2,7 +2,7 @@ use crate::TokenCreate::Token;
 pub fn process(tokens: Vec<Token>) {
     let mut i = 0;
     let mut IP = 0;
-    let mut stack: Vec<Option<u8>> = vec![Some(0)];
+    let mut stack: Vec<Option<i8>> = vec![Some(0)];
 
     while i < tokens.len() {
         match tokens[i] {
@@ -16,7 +16,7 @@ pub fn process(tokens: Vec<Token>) {
                     Token::Data(s) => {
                         let dat = s.clone();
                         let dat0: Vec<char> = dat.chars().collect();
-                        let d: Vec<u8> = dat0.iter().map(|b| match b { '0' => 0, _ => 1}).collect();
+                        let d: Vec<i8> = dat0.iter().map(|b| match b { '0' => 0, '1' => 1, '-1' => -1, _ => '!'}).collect();
                         for x in d {
                             stack.push(Some(x));
                         } println!("Stack: {:?}", stack); i += 2;
@@ -32,12 +32,12 @@ pub fn process(tokens: Vec<Token>) {
                 continue;
             },
             Token::plus => {
-                let a: u8 = stack[stack.len() - 1].expect("REASON");
-                let b: u8 = stack[stack.len() - 2].expect("REASON");
-                let result: u8 = a + b;
+                let a: i8 = stack[stack.len() - 1].expect("REASON");
+                let b: i8 = stack[stack.len() - 2].expect("REASON");
+                let result: i8 = a + b;
                 let bfor = format!("{:b}", result);
                 let vec_number_but_char: Vec<char> = bfor.chars().collect();
-                let chartonum: Vec<Option<u8>>= vec_number_but_char.iter().map(|b| match b { '0' => Some(0), _ => Some(1) }).collect();
+                let chartonum: Vec<Option<i8>>= vec_number_but_char.iter().map(|b| match b { '0' => Some(0), '1' => Some(1), '-1' => Some(-1) }).collect();
                 for value in chartonum {
                     stack.push(Some(value.expect("REASON")));
                 }
@@ -45,12 +45,12 @@ pub fn process(tokens: Vec<Token>) {
                 continue;
             },
             Token::minus => {
-                let a: u8 = stack[stack.len() -1].expect("REASON");
-                let b: u8 = stack[stack.len() -2].expect("REASON");
-                let result: u8 = a - b;
+                let a: i8 = stack[stack.len() -1].expect("REASON");
+                let b: i8 = stack[stack.len() -2].expect("REASON");
+                let result: i8 = a - b;
                 let bfor = format!("{:b}", result);
                 let vnbc: Vec<char> = bfor.chars().collect();
-                let vtn: Vec<u8> = vnbc.iter().map(|b| match b { '0' => 0, _ => 0, }).collect();
+                let vtn: Vec<i8> = vnbc.iter().map(|b| match b { '0' => 0, '1' => 1, _ => -1, }).collect();
                 for v in vtn {
                     stack.push(Some(v));
                 }
@@ -69,6 +69,23 @@ pub fn process(tokens: Vec<Token>) {
                 i += 1;
                 continue;
             },
+            Token::compare => {
+                let a: i8 = stack[stack.len() - 1];
+                let b: i8 = stack[stack.len() - 2];
+                let result: i8 = { if a > b {
+                    -1
+                }
+                if a < b {
+                    1
+                }
+                if a == b {
+                    0
+                }
+            }
+            stack.push(Some(result.expect("REASON")));
+            i += 1;
+            continue;
+            }
             _ => (),
         }
     }

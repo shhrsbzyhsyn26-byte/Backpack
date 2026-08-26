@@ -2,7 +2,8 @@ use crate::TokenCreate::Token;
 pub fn process(tokens: Vec<Token>) {
     let mut i = 0;
     let mut IP = 0;
-    let mut stack: Vec<Option<u8>> = vec![Some(1), Some(0)];
+    let mut stack: Vec<Option<u8>> = Vec::new();
+
     while i < tokens.len() {
         match tokens[i] {
             Token::nop => {
@@ -29,6 +30,19 @@ pub fn process(tokens: Vec<Token>) {
                 println!("{:?}", stack);
                 i += 1;
                 IP += 1;
+                continue;
+            },
+            Token::plus => {
+                let a: u8 = stack[stack.len() - 1].expect("REASON");
+                let b: u8 = stack[stack.len() - 2].expect("REASON");
+                let result: u8 = a + b;
+                let bfor = format!("{:b}", result);
+                let vec_number_but_char: Vec<char> = bfor.chars().collect();
+                let chartonum: Vec<Option<u8>>= vec_number_but_char.iter().map(|b| match b { '0' => Some(0), _ => Some(1) }).collect();
+                for value in chartonum {
+                    stack.push(Some(value.expect("REASON")));
+                }
+                i += 1;
                 continue;
             },
             _ => (),
